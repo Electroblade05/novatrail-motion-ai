@@ -89,10 +89,7 @@ DEFAULT_LOCAL_IMAGE_ENDPOINT = ""
 # FONT
 # ============================================================
 
-FONT_DIR = os.path.join(
-    BASE_DIR,
-    "fonts",
-)
+FONT_DIR = "/usr/share/fonts/truetype/noto"
 
 FONT_PATH = os.path.join(
     FONT_DIR,

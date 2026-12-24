@@ -237,6 +237,12 @@ production_mode = st.sidebar.selectbox(
     help=production_help,
 )
 
+gpu_motion = st.sidebar.checkbox("Replace scene visuals with GPU motion", value=False)
+gpu_motion_type = "Text to video"
+if gpu_motion:
+    gpu_motion_type = st.sidebar.selectbox("GPU motion source", ["Text to video", "Scene image to video"])
+    st.sidebar.caption("Experimental local CUDA mode; requires requirements-motion.txt. Each scene generates a new clip.")
+
 stock_media_type = "Automatic mix (images + video clips)"
 if production_mode == "Stock Media (All Providers)":
     stock_media_type = st.sidebar.selectbox(
@@ -1552,6 +1558,20 @@ if generate:
             )
             st.stop()
 
+        if gpu_motion:
+            try:
+                from motion_engine import generate_video, generate_image_video, fit_clip
+                status.write(f"### Scene {number}: Generating AI motion...")
+                if gpu_motion_type == "Scene image to video":
+                    if not os.path.isfile(image_path):
+                        raise FileNotFoundError("No scene image available. Choose Image Animation or text-to-video.")
+                    generated = generate_image_video(scene["prompt"], image_path)
+                else:
+                    generated = generate_video(scene["prompt"])
+                fit_clip(generated, scene_video, duration, width, height)
+            except Exception as error:
+                st.error(f"GPU motion failed for scene {number}: {error}")
+                st.stop()
         scene_videos.append(scene_video)
 
         # CAPTIONS
