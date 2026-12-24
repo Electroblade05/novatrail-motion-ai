@@ -1,5 +1,5 @@
 # NovaTrail Motion AI
 
-Experimental motion-video extension of NovaTrail. The original repository remains independent.
+Independent experimental copy of NovaTrail's video workflow, with an optional GPU Motion Studio. Original repository is unchanged.
 
-The Streamlit app retains the existing narration, scene planning, stock media, captions and rendering workflow. GPU generation requires a separately configured worker; see MOTION_SETUP.md.
+Run `streamlit run app.py` for the original workflow. Use the Motion Studio page for local GPU experiments. See [MOTION_SETUP.md](MOTION_SETUP.md).
